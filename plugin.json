@@ -1,9 +1,14 @@
 {
   "name": "six-atmospheres",
   "displayName": "静谧六境 (Six Atmospheres)",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "author": "shicraft",
   "repository": "https://github.com/shicraft/six-atmospheres",
-  "description": "Balanced, leisurely 6-theme dark UI collection with clearly visible yet unhurried 10.8s constant-variance animated WebP Home & filmic Chat wallpapers plus 60fps ambient SVG reading-column overlays.",
-  "logo": "assets/logo.svg"
+  "description": "Six serene dark-mode animated themes for Google Antigravity with full-brightness 10.8s animated WebP Home & Chat wallpapers, 60fps reading-column SVG overlays, and built-in wallpaper opacity adjustment.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "把静谧六境所有主题的聊天背景透明度调到 0.7",
+    "把静谧六境切换到通透档（vivid）",
+    "查看静谧六境当前 6 套主题的壁纸透明度"
+  ]
 }

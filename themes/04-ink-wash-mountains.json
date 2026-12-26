@@ -46,12 +46,12 @@
     "home": {
       "src": "assets/04-ink-wash-mountains-home-v3.webp",
       "rendering": "auto",
-      "opacity": 1
+      "opacity": 1.0
     },
     "chat": {
-      "src": "assets/04-ink-wash-mountains-chat-v3.webp",
+      "src": "assets/04-ink-wash-mountains-home-v3.webp",
       "rendering": "auto",
-      "opacity": 0.94
+      "opacity": 0.56
     },
     "chatColumn": {
       "src": "assets/04-ink-wash-col.svg",

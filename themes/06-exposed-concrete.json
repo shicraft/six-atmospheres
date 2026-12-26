@@ -46,12 +46,12 @@
     "home": {
       "src": "assets/06-exposed-concrete-home-v3.webp",
       "rendering": "auto",
-      "opacity": 1
+      "opacity": 1.0
     },
     "chat": {
-      "src": "assets/06-exposed-concrete-chat-v3.webp",
+      "src": "assets/06-exposed-concrete-home-v3.webp",
       "rendering": "auto",
-      "opacity": 0.94
+      "opacity": 0.44
     },
     "chatColumn": {
       "src": "assets/06-exposed-concrete-col.svg",

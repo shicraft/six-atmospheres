@@ -46,17 +46,17 @@
     "home": {
       "src": "assets/05-mossy-bamboo-forest-home-v3.webp",
       "rendering": "auto",
-      "opacity": 1
+      "opacity": 1.0
     },
     "chat": {
-      "src": "assets/05-mossy-bamboo-forest-chat-v3.webp",
+      "src": "assets/05-mossy-bamboo-forest-home-v3.webp",
       "rendering": "auto",
-      "opacity": 0.94
+      "opacity": 0.6
     },
     "chatColumn": {
       "src": "assets/05-mossy-bamboo-col.svg",
       "rendering": "auto",
-      "opacity": 0.9
+      "opacity": 0.88
     }
   }
 }

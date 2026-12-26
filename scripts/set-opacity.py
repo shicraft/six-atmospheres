@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""Adjust wallpaper opacity (home / chat / chatColumn) for Six Atmospheres theme files.
+
+Zero external dependencies (Python 3 standard library only). Works on macOS, Linux, and Windows.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+PLUGIN_DIR = Path(__file__).resolve().parent.parent
+THEMES_DIR = PLUGIN_DIR / "themes"
+
+# Per-theme calibrated balanced defaults (compensated for each photograph's upper-half brightness)
+BALANCED_CHAT = {
+    "01-black-sand-beach": 0.48,
+    "02-rainy-night-neon": 0.62,
+    "03-dark-desert-dune": 0.62,
+    "04-ink-wash-mountains": 0.56,
+    "05-mossy-bamboo-forest": 0.60,
+    "06-exposed-concrete": 0.44,
+}
+
+# Named presets scaling cleanly from subtle reading mode to full brightness
+PRESETS = {
+    "subtle":   {"home": 0.85, "chat_scale": 0.55, "chatColumn": 0.65},
+    "balanced": {"home": 1.00, "chat_scale": 1.00, "chatColumn": 0.88},
+    "vivid":    {"home": 1.00, "chat_scale": 1.35, "chatColumn": 0.95},
+    "full":     {"home": 1.00, "chat_scale": 2.00, "chatColumn": 1.00},
+}
+
+# Friendly aliases (Chinese, English, index) for targeting specific themes
+ALIASES = {
+    "1": "01-black-sand-beach", "01": "01-black-sand-beach", "黑沙滩": "01-black-sand-beach", "black": "01-black-sand-beach", "sand": "01-black-sand-beach",
+    "2": "02-rainy-night-neon", "02": "02-rainy-night-neon", "雨夜": "02-rainy-night-neon", "雨夜霓虹": "02-rainy-night-neon", "rain": "02-rainy-night-neon", "neon": "02-rainy-night-neon",
+    "3": "03-dark-desert-dune", "03": "03-dark-desert-dune", "沙丘": "03-dark-desert-dune", "暗夜沙丘": "03-dark-desert-dune", "dune": "03-dark-desert-dune", "desert": "03-dark-desert-dune",
+    "4": "04-ink-wash-mountains", "04": "04-ink-wash-mountains", "水墨": "04-ink-wash-mountains", "水墨山峦": "04-ink-wash-mountains", "ink": "04-ink-wash-mountains", "mountain": "04-ink-wash-mountains",
+    "5": "05-mossy-bamboo-forest", "05": "05-mossy-bamboo-forest", "竹林": "05-mossy-bamboo-forest", "青苔": "05-mossy-bamboo-forest", "青苔竹林": "05-mossy-bamboo-forest", "moss": "05-mossy-bamboo-forest", "bamboo": "05-mossy-bamboo-forest",
+    "6": "06-exposed-concrete", "06": "06-exposed-concrete", "混凝土": "06-exposed-concrete", "清水混凝土": "06-exposed-concrete", "concrete": "06-exposed-concrete",
+}
+
+
+def clamp_opacity(val: float) -> float:
+    """Antigravity requires wallpaper opacity strictly in (0, 1]."""
+    return round(max(0.05, min(1.0, val)), 2)
+
+
+def parse_opacity_spec(spec: str, current: float) -> float:
+    """Parse absolute ('0.7', '70%') or relative ('+0.15', '-10%') opacity spec."""
+    s = spec.strip()
+    is_pct = s.endswith("%")
+    if is_pct:
+        s = s[:-1].strip()
+    is_rel = s.startswith(("+", "-"))
+    try:
+        num = float(s)
+    except ValueError as exc:
+        raise ValueError(f"Invalid opacity value: {spec!r}") from exc
+    if is_pct or (not is_rel and 2.0 <= num <= 100.0):
+        # Treat explicit '%' or 2..100 values like '65' as percentages; 1.0<num<2.0 clamps cleanly to 1.0
+        num = num / 100.0
+    return clamp_opacity(current + num if is_rel else num)
+
+
+def resolve_targets(theme_arg: str, all_files: list[Path]) -> list[Path]:
+    """Match 'all' or comma-separated theme names/indices/Chinese keywords."""
+    if not theme_arg or theme_arg.strip().lower() == "all":
+        return all_files
+    by_id = {p.stem: p for p in all_files}
+    matched: list[Path] = []
+    seen: set[str] = set()
+    for raw_tok in theme_arg.split(","):
+        tok = raw_tok.strip().lower()
+        if not tok:
+            continue
+        target_id = ALIASES.get(tok)
+        if not target_id:
+            # Substring match against id or label
+            for tid, p in by_id.items():
+                data = json.loads(p.read_text(encoding="utf-8"))
+                if tok in tid.lower() or tok in str(data.get("label", "")).lower():
+                    target_id = tid
+                    break
+        if not target_id or target_id not in by_id:
+            raise ValueError(f"Unknown theme selector: {raw_tok!r}")
+        if target_id not in seen:
+            seen.add(target_id)
+            matched.append(by_id[target_id])
+    return matched
+
+
+def print_table(files: list[Path]) -> None:
+    print(f"{'ID':25s} | {'Label':24s} | {'Home':6s} | {'Chat':6s} | {'Column':6s}")
+    print("-" * 79)
+    for p in files:
+        d = json.loads(p.read_text(encoding="utf-8"))
+        wp = d.get("wallpapers", {})
+        h = wp.get("home", {}).get("opacity", 1.0)
+        c = wp.get("chat", {}).get("opacity", 0.0)
+        col = wp.get("chatColumn", {}).get("opacity", 0.0)
+        print(f"{d['id']:25s} | {d['label']:24s} | {h:6.2f} | {c:6.2f} | {col:6.2f}")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Adjust wallpaper opacity for Six Atmospheres themes.")
+    parser.add_argument("--show", action="store_true", help="Show current wallpaper opacities without modifying files.")
+    parser.add_argument("--theme", default="all", help="Target theme(s): 'all' or comma-separated IDs/names/numbers (e.g. '水墨,竹林' or '04,05').")
+    parser.add_argument("--preset", choices=list(PRESETS.keys()), help="Apply a named opacity preset (subtle / balanced / vivid / full).")
+    parser.add_argument("--home", help="Set/nudge home wallpaper opacity (e.g. 1.0, 80%, -0.1).")
+    parser.add_argument("--chat", help="Set/nudge chat wallpaper opacity (e.g. 0.65, 70%, +0.15).")
+    parser.add_argument("--column", help="Set/nudge chatColumn SVG overlay opacity (e.g. 0.9, -0.2).")
+    args = parser.parse_args(argv)
+
+    all_files = sorted(THEMES_DIR.glob("*.json"))
+    if not all_files:
+        print(f"No theme files found in {THEMES_DIR}", file=sys.stderr)
+        return 1
+
+    if args.show or not any((args.preset, args.home, args.chat, args.column)):
+        print_table(all_files)
+        return 0
+
+    try:
+        targets = resolve_targets(args.theme, all_files)
+    except ValueError as err:
+        print(f"Error: {err}", file=sys.stderr)
+        return 2
+
+    for p in targets:
+        data = json.loads(p.read_text(encoding="utf-8"))
+        tid = data["id"]
+        wp = data.setdefault("wallpapers", {})
+
+        if args.preset:
+            cfg = PRESETS[args.preset]
+            if "home" in wp:
+                wp["home"]["opacity"] = clamp_opacity(cfg["home"])
+            if "chat" in wp:
+                base_chat = BALANCED_CHAT.get(tid, 0.55)
+                wp["chat"]["opacity"] = clamp_opacity(base_chat * cfg["chat_scale"])
+            if "chatColumn" in wp:
+                wp["chatColumn"]["opacity"] = clamp_opacity(cfg["chatColumn"])
+
+        if args.home is not None and "home" in wp:
+            wp["home"]["opacity"] = parse_opacity_spec(args.home, float(wp["home"].get("opacity", 1.0)))
+        if args.chat is not None and "chat" in wp:
+            wp["chat"]["opacity"] = parse_opacity_spec(args.chat, float(wp["chat"].get("opacity", 0.55)))
+        if args.column is not None and "chatColumn" in wp:
+            wp["chatColumn"]["opacity"] = parse_opacity_spec(args.column, float(wp["chatColumn"].get("opacity", 0.88)))
+
+        p.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    print_table(all_files)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
