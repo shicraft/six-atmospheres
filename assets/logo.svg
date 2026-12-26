@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E2228"/>
+      <stop offset="100%" stop-color="#0D0F12"/>
+    </linearGradient>
+    <linearGradient id="t1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8BA4BD"/>
+      <stop offset="100%" stop-color="#1A2430"/>
+    </linearGradient>
+    <linearGradient id="t2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DDA252"/>
+      <stop offset="100%" stop-color="#1C3442"/>
+    </linearGradient>
+    <linearGradient id="t3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C8946B"/>
+      <stop offset="100%" stop-color="#2A1D15"/>
+    </linearGradient>
+    <linearGradient id="t4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B8AE98"/>
+      <stop offset="100%" stop-color="#22211D"/>
+    </linearGradient>
+    <linearGradient id="t5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8EB36E"/>
+      <stop offset="100%" stop-color="#1A2617"/>
+    </linearGradient>
+    <linearGradient id="t6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#BCB6AC"/>
+      <stop offset="100%" stop-color="#262523"/>
+    </linearGradient>
+  </defs>
+  <rect x="14" y="14" width="100" height="100" rx="22" fill="url(#bg)" stroke="#9A9EA6" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="26" y="30" width="22" height="30" rx="5" fill="url(#t1)"/>
+  <rect x="53" y="30" width="22" height="30" rx="5" fill="url(#t2)"/>
+  <rect x="80" y="30" width="22" height="30" rx="5" fill="url(#t3)"/>
+  <rect x="26" y="68" width="22" height="30" rx="5" fill="url(#t4)"/>
+  <rect x="53" y="68" width="22" height="30" rx="5" fill="url(#t5)"/>
+  <rect x="80" y="68" width="22" height="30" rx="5" fill="url(#t6)"/>
+</svg>

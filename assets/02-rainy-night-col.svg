@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <style>
+      @keyframes rainDrop {
+        0% { transform: translate(0px, -120px); opacity: 0; }
+        10% { opacity: 0.7; }
+        85% { opacity: 0.45; }
+        100% { transform: translate(-42px, 1120px); opacity: 0; }
+      }
+      @keyframes bokehPulse {
+        0%, 100% { opacity: 0.35; transform: scale(0.95); }
+        50% { opacity: 0.85; transform: scale(1.06); }
+      }
+      .r1 { animation: rainDrop 7.5s linear -1.0s infinite; }
+      .r2 { animation: rainDrop 9.2s linear -3.6s infinite; }
+      .r3 { animation: rainDrop 6.8s linear -4.8s infinite; }
+      .r4 { animation: rainDrop 10.4s linear -1.8s infinite; }
+      .r5 { animation: rainDrop 8.2s linear -6.2s infinite; }
+      .r6 { animation: rainDrop 8.9s linear -2.6s infinite; }
+      .r7 { animation: rainDrop 7.4s linear -5.4s infinite; }
+      .r8 { animation: rainDrop 9.8s linear -7.8s infinite; }
+      .r9 { animation: rainDrop 8.5s linear -0.4s infinite; }
+      .r10 { animation: rainDrop 10.8s linear -4.2s infinite; }
+      .b1 { animation: bokehPulse 24s ease-in-out infinite; transform-origin: 130px 170px; }
+      .b2 { animation: bokehPulse 29s ease-in-out -10s infinite; transform-origin: 830px 230px; }
+      .b3 { animation: bokehPulse 34s ease-in-out -16s infinite; transform-origin: 110px 760px; }
+      .b4 { animation: bokehPulse 26s ease-in-out -5s infinite; transform-origin: 850px 790px; }
+      @media (prefers-reduced-motion: reduce) {
+        .r1, .r2, .r3, .r4, .r5, .r6, .r7, .r8, .r9, .r10, .b1, .b2, .b3, .b4 { animation: none; }
+      }
+    </style>
+    <linearGradient id="rainGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9BD0E6" stop-opacity="0"/>
+      <stop offset="68%" stop-color="#B8DDF0" stop-opacity="0.22"/>
+      <stop offset="92%" stop-color="#DCECF6" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#E7ECF2" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="amberBokeh" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#DDA252" stop-opacity="0.14"/>
+      <stop offset="65%" stop-color="#C98442" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#DDA252" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyanBokeh" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#79BED8" stop-opacity="0.12"/>
+      <stop offset="65%" stop-color="#4D8EA8" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#79BED8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle class="b1" cx="130" cy="170" r="140" fill="url(#amberBokeh)"/>
+  <circle class="b2" cx="830" cy="230" r="150" fill="url(#cyanBokeh)"/>
+  <circle class="b3" cx="110" cy="760" r="130" fill="url(#cyanBokeh)"/>
+  <circle class="b4" cx="850" cy="790" r="145" fill="url(#amberBokeh)"/>
+  <line class="r1" x1="85" y1="0" x2="82" y2="56" stroke="url(#rainGrad)" stroke-width="1.2" stroke-linecap="round"/>
+  <line class="r2" x1="175" y1="0" x2="173" y2="42" stroke="url(#rainGrad)" stroke-width="1" stroke-linecap="round"/>
+  <line class="r3" x1="280" y1="0" x2="277" y2="62" stroke="url(#rainGrad)" stroke-width="1.1" stroke-linecap="round"/>
+  <line class="r4" x1="395" y1="0" x2="393" y2="48" stroke="url(#rainGrad)" stroke-width="0.9" stroke-linecap="round"/>
+  <line class="r5" x1="510" y1="0" x2="507" y2="54" stroke="url(#rainGrad)" stroke-width="1" stroke-linecap="round"/>
+  <line class="r6" x1="635" y1="0" x2="632" y2="46" stroke="url(#rainGrad)" stroke-width="1.1" stroke-linecap="round"/>
+  <line class="r7" x1="745" y1="0" x2="742" y2="64" stroke="url(#rainGrad)" stroke-width="1.2" stroke-linecap="round"/>
+  <line class="r8" x1="840" y1="0" x2="838" y2="50" stroke="url(#rainGrad)" stroke-width="1" stroke-linecap="round"/>
+  <line class="r9" x1="910" y1="0" x2="907" y2="58" stroke="url(#rainGrad)" stroke-width="1.2" stroke-linecap="round"/>
+  <line class="r10" x1="130" y1="0" x2="128" y2="44" stroke="url(#rainGrad)" stroke-width="0.9" stroke-linecap="round"/>
+</svg>

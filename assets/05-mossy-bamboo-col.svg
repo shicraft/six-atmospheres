@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <style>
+      @keyframes canopyBreath {
+        0%, 100% { opacity: 0.45; transform: translate(0px, 0px) scale(1); }
+        50% { opacity: 0.85; transform: translate(22px, -10px) scale(1.04); }
+      }
+      @keyframes fireflyA {
+        0%, 100% { transform: translate(0px, 0px); opacity: 0.16; }
+        35% { transform: translate(28px, -32px); opacity: 0.92; }
+        70% { transform: translate(-18px, -54px); opacity: 0.32; }
+      }
+      @keyframes fireflyB {
+        0%, 100% { transform: translate(0px, 0px); opacity: 0.2; }
+        45% { transform: translate(-30px, -28px); opacity: 0.86; }
+        80% { transform: translate(16px, -48px); opacity: 0.28; }
+      }
+      .cb { animation: canopyBreath 38s ease-in-out infinite; transform-origin: 480px 180px; }
+      .f1 { animation: fireflyA 20s ease-in-out -2s infinite; }
+      .f2 { animation: fireflyB 24s ease-in-out -8s infinite; }
+      .f3 { animation: fireflyA 28s ease-in-out -14s infinite; }
+      .f4 { animation: fireflyB 22s ease-in-out -4s infinite; }
+      .f5 { animation: fireflyA 26s ease-in-out -18s infinite; }
+      .f6 { animation: fireflyB 30s ease-in-out -12s infinite; }
+      .f7 { animation: fireflyA 19s ease-in-out -6s infinite; }
+      .f8 { animation: fireflyB 25s ease-in-out -16s infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        .cb, .f1, .f2, .f3, .f4, .f5, .f6, .f7, .f8 { animation: none; }
+      }
+    </style>
+    <radialGradient id="mossMist" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8EB36E" stop-opacity="0.11"/>
+      <stop offset="65%" stop-color="#5E7A44" stop-opacity="0.035"/>
+      <stop offset="100%" stop-color="#8EB36E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="firefly" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#EFF8C8" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#B6DA84" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#8EB36E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse class="cb" cx="480" cy="180" rx="470" ry="190" fill="url(#mossMist)"/>
+  <circle class="f1" cx="115" cy="240" r="6" fill="url(#firefly)"/>
+  <circle class="f2" cx="845" cy="210" r="5.5" fill="url(#firefly)"/>
+  <circle class="f3" cx="165" cy="540" r="6.5" fill="url(#firefly)"/>
+  <circle class="f4" cx="810" cy="490" r="5" fill="url(#firefly)"/>
+  <circle class="f5" cx="120" cy="810" r="6" fill="url(#firefly)"/>
+  <circle class="f6" cx="855" cy="770" r="5.5" fill="url(#firefly)"/>
+  <circle class="f7" cx="290" cy="360" r="4.5" fill="url(#firefly)"/>
+  <circle class="f8" cx="705" cy="640" r="4.8" fill="url(#firefly)"/>
+</svg>

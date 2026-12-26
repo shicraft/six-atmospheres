@@ -1,0 +1,62 @@
+{
+  "id": "01-black-sand-beach",
+  "label": "黑沙滩 · Black Sand",
+  "mode": "dark",
+  "seeds": {
+    "background": "#0C0F14",
+    "foreground": "#E6EBF0",
+    "primary": "#8BA4BD",
+    "primaryForeground": "#080B0F",
+    "codeForeground": "#A8C2DB",
+    "sidebar": "#090B0F",
+    "card": "#141921",
+    "homeGlow": "#8BA4BD2B",
+    "border": "#E6EBF016",
+    "cardBorder": "#E6EBF024",
+    "link": "#93B5D6",
+    "success": "#6DC49B",
+    "warning": "#DFB36B",
+    "error": "#E57A7A",
+    "sidebarStrong": "#07090C",
+    "cardStrong": "#1A212B",
+    "borderStrong": "#E6EBF02E",
+    "cardBorderStrong": "#E6EBF03D"
+  },
+  "syntax": {
+    "comment": "#7D8B99",
+    "punctuation": "#97A4B2",
+    "operator": "#97A4B2",
+    "keyword": "#93B5D6",
+    "function": "#D9E6F2",
+    "className": "#A8C2DB",
+    "string": "#9EC9B8",
+    "number": "#C8B48A",
+    "constant": "#88B8C8",
+    "builtin": "#8AAEC9",
+    "property": "#C7D4E0",
+    "variable": "#E6EBF0",
+    "tag": "#93B5D6",
+    "attrName": "#A3BBD1",
+    "attrValue": "#9EC9B8",
+    "regex": "#DFB36B",
+    "inserted": "#6DC49B",
+    "deleted": "#E57A7A"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/01-black-sand-beach-home-v3.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/01-black-sand-beach-chat-v3.webp",
+      "rendering": "auto",
+      "opacity": 0.94
+    },
+    "chatColumn": {
+      "src": "assets/01-black-sand-col.svg",
+      "rendering": "auto",
+      "opacity": 0.88
+    }
+  }
+}

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <style>
+      @keyframes mistA {
+        0%, 100% { transform: translate(-45px, 0px); opacity: 0.45; }
+        50% { transform: translate(55px, -14px); opacity: 0.82; }
+      }
+      @keyframes mistB {
+        0%, 100% { transform: translate(45px, 0px); opacity: 0.38; }
+        50% { transform: translate(-50px, 16px); opacity: 0.72; }
+      }
+      @keyframes snowDriftA {
+        0% { transform: translate(0px, -40px) rotate(-14deg); opacity: 0; }
+        16% { opacity: 0.56; }
+        82% { opacity: 0.38; }
+        100% { transform: translate(88px, 1020px) rotate(-14deg); opacity: 0; }
+      }
+      @keyframes snowDriftB {
+        0% { transform: translate(0px, -40px) rotate(-14deg); opacity: 0; }
+        18% { opacity: 0.44; }
+        85% { opacity: 0.30; }
+        100% { transform: translate(64px, 1020px) rotate(-14deg); opacity: 0; }
+      }
+      .ma { animation: mistA 38s ease-in-out infinite; }
+      .mb { animation: mistB 46s ease-in-out infinite; }
+      .s1 { animation: snowDriftA 26s linear -4s infinite; }
+      .s2 { animation: snowDriftB 32s linear -12s infinite; }
+      .s3 { animation: snowDriftA 29s linear -19s infinite; }
+      .s4 { animation: snowDriftB 36s linear -7s infinite; }
+      .s5 { animation: snowDriftA 28s linear -16s infinite; }
+      .s6 { animation: snowDriftB 34s linear -22s infinite; }
+      .s7 { animation: snowDriftA 31s linear -9s infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        .ma, .mb, .s1, .s2, .s3, .s4, .s5, .s6, .s7 { animation: none; }
+      }
+    </style>
+    <radialGradient id="seaMist" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8BA4BD" stop-opacity="0.09"/>
+      <stop offset="60%" stop-color="#6F869E" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#8BA4BD" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="flake" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#CFD8E3" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#8BA4BD" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse class="ma" cx="340" cy="180" rx="460" ry="180" fill="url(#seaMist)"/>
+  <ellipse class="mb" cx="640" cy="760" rx="440" ry="170" fill="url(#seaMist)"/>
+  <ellipse class="s1" cx="95" cy="0" rx="1.6" ry="3.2" fill="url(#flake)"/>
+  <ellipse class="s2" cx="230" cy="0" rx="1.3" ry="2.6" fill="url(#flake)"/>
+  <ellipse class="s3" cx="375" cy="0" rx="1.5" ry="3.0" fill="url(#flake)"/>
+  <ellipse class="s4" cx="525" cy="0" rx="1.2" ry="2.4" fill="url(#flake)"/>
+  <ellipse class="s5" cx="670" cy="0" rx="1.6" ry="3.3" fill="url(#flake)"/>
+  <ellipse class="s6" cx="810" cy="0" rx="1.4" ry="2.7" fill="url(#flake)"/>
+  <ellipse class="s7" cx="890" cy="0" rx="1.5" ry="2.9" fill="url(#flake)"/>
+</svg>

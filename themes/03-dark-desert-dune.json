@@ -1,0 +1,62 @@
+{
+  "id": "03-dark-desert-dune",
+  "label": "暗夜沙丘 · Dark Dune",
+  "mode": "dark",
+  "seeds": {
+    "background": "#100D0B",
+    "foreground": "#EDE8E2",
+    "primary": "#C8946B",
+    "primaryForeground": "#100B08",
+    "codeForeground": "#DFB38D",
+    "sidebar": "#0C0908",
+    "card": "#1A1512",
+    "homeGlow": "#C8946B2B",
+    "border": "#EDE8E216",
+    "cardBorder": "#EDE8E224",
+    "link": "#D7A77E",
+    "success": "#82BE8B",
+    "warning": "#E3B86A",
+    "error": "#DE7A70",
+    "sidebarStrong": "#090706",
+    "cardStrong": "#231C18",
+    "borderStrong": "#EDE8E22E",
+    "cardBorderStrong": "#EDE8E23D"
+  },
+  "syntax": {
+    "comment": "#918479",
+    "punctuation": "#A99D93",
+    "operator": "#A99D93",
+    "keyword": "#D7A77E",
+    "function": "#EFE0D1",
+    "className": "#DFB38D",
+    "string": "#B4C49B",
+    "number": "#D89A78",
+    "constant": "#E3B86A",
+    "builtin": "#C89F82",
+    "property": "#D7CCC2",
+    "variable": "#EDE8E2",
+    "tag": "#D7A77E",
+    "attrName": "#C9A98D",
+    "attrValue": "#B4C49B",
+    "regex": "#E0A86E",
+    "inserted": "#82BE8B",
+    "deleted": "#DE7A70"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/03-dark-desert-dune-home-v3.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/03-dark-desert-dune-chat-v3.webp",
+      "rendering": "auto",
+      "opacity": 0.94
+    },
+    "chatColumn": {
+      "src": "assets/03-dark-desert-col.svg",
+      "rendering": "auto",
+      "opacity": 0.88
+    }
+  }
+}

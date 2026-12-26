@@ -1,0 +1,9 @@
+{
+  "name": "six-atmospheres",
+  "displayName": "静谧六境 (Six Atmospheres)",
+  "version": "2.2.0",
+  "author": "shicraft",
+  "repository": "https://github.com/shicraft/six-atmospheres",
+  "description": "Balanced, leisurely 6-theme dark UI collection with clearly visible yet unhurried 10.8s constant-variance animated WebP Home & filmic Chat wallpapers plus 60fps ambient SVG reading-column overlays.",
+  "logo": "assets/logo.svg"
+}

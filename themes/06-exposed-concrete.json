@@ -1,0 +1,62 @@
+{
+  "id": "06-exposed-concrete",
+  "label": "清水混凝土 · Concrete Light",
+  "mode": "dark",
+  "seeds": {
+    "background": "#0E0E0D",
+    "foreground": "#EAE9E6",
+    "primary": "#BCB6AC",
+    "primaryForeground": "#0D0D0C",
+    "codeForeground": "#D3CEC5",
+    "sidebar": "#0A0A09",
+    "card": "#181716",
+    "homeGlow": "#BCB6AC29",
+    "border": "#EAE9E618",
+    "cardBorder": "#EAE9E626",
+    "link": "#CAC4BA",
+    "success": "#7FC095",
+    "warning": "#DBB672",
+    "error": "#DE7D78",
+    "sidebarStrong": "#080807",
+    "cardStrong": "#21201E",
+    "borderStrong": "#EAE9E630",
+    "cardBorderStrong": "#EAE9E640"
+  },
+  "syntax": {
+    "comment": "#8A8883",
+    "punctuation": "#A3A19C",
+    "operator": "#A3A19C",
+    "keyword": "#D3CEC5",
+    "function": "#F0EEEA",
+    "className": "#B7C2C7",
+    "string": "#B4C2AE",
+    "number": "#CFB896",
+    "constant": "#CAC4BA",
+    "builtin": "#A9B8BF",
+    "property": "#D6D4CF",
+    "variable": "#EAE9E6",
+    "tag": "#D3CEC5",
+    "attrName": "#BEB9B0",
+    "attrValue": "#B4C2AE",
+    "regex": "#DBB672",
+    "inserted": "#7FC095",
+    "deleted": "#DE7D78"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/06-exposed-concrete-home-v3.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/06-exposed-concrete-chat-v3.webp",
+      "rendering": "auto",
+      "opacity": 0.94
+    },
+    "chatColumn": {
+      "src": "assets/06-exposed-concrete-col.svg",
+      "rendering": "auto",
+      "opacity": 0.88
+    }
+  }
+}

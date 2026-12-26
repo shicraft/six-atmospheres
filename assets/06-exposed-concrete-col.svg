@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <style>
+      @keyframes beamBreath {
+        0%, 100% { opacity: 0.45; }
+        50% { opacity: 0.85; }
+      }
+      @keyframes dustFloatA {
+        0%, 100% { transform: translate(0px, 0px); opacity: 0.14; }
+        45% { transform: translate(22px, 16px); opacity: 0.72; }
+        80% { transform: translate(-8px, 30px); opacity: 0.28; }
+      }
+      @keyframes dustFloatB {
+        0%, 100% { transform: translate(0px, 0px); opacity: 0.18; }
+        50% { transform: translate(-18px, 24px); opacity: 0.66; }
+      }
+      .beam { animation: beamBreath 36s ease-in-out infinite; }
+      .p1 { animation: dustFloatA 26s ease-in-out -2s infinite; }
+      .p2 { animation: dustFloatB 32s ease-in-out -8s infinite; }
+      .p3 { animation: dustFloatA 29s ease-in-out -14s infinite; }
+      .p4 { animation: dustFloatB 36s ease-in-out -4s infinite; }
+      .p5 { animation: dustFloatA 28s ease-in-out -18s infinite; }
+      .p6 { animation: dustFloatB 34s ease-in-out -12s infinite; }
+      .p7 { animation: dustFloatA 24s ease-in-out -6s infinite; }
+      .p8 { animation: dustFloatB 38s ease-in-out -22s infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        .beam, .p1, .p2, .p3, .p4, .p5, .p6, .p7, .p8 { animation: none; }
+      }
+    </style>
+    <clipPath id="beamClip">
+      <polygon points="0,0 420,0 960,590 960,790 290,790 0,310"/>
+    </clipPath>
+    <linearGradient id="tyndall" x1="0%" y1="0%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#E8E1D3" stop-opacity="0.095"/>
+      <stop offset="48%" stop-color="#C8C1B4" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#BCB6AC" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="dust" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF2D9" stop-opacity="0.82"/>
+      <stop offset="48%" stop-color="#DFD7C8" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#BCB6AC" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#beamClip)">
+    <polygon class="beam" points="0,0 420,0 960,590 960,790 290,790 0,310" fill="url(#tyndall)"/>
+    <circle class="p1" cx="130" cy="105" r="2.2" fill="url(#dust)"/>
+    <circle class="p2" cx="255" cy="190" r="1.9" fill="url(#dust)"/>
+    <circle class="p3" cx="375" cy="270" r="2.4" fill="url(#dust)"/>
+    <circle class="p4" cx="190" cy="290" r="1.7" fill="url(#dust)"/>
+    <circle class="p5" cx="490" cy="385" r="2.1" fill="url(#dust)"/>
+    <circle class="p6" cx="355" cy="435" r="1.8" fill="url(#dust)"/>
+    <circle class="p7" cx="615" cy="500" r="2.3" fill="url(#dust)"/>
+    <circle class="p8" cx="535" cy="585" r="1.9" fill="url(#dust)"/>
+  </g>
+</svg>
