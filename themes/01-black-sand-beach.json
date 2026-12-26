@@ -51,7 +51,7 @@
     "chat": {
       "src": "assets/01-black-sand-beach-home-v3.webp",
       "rendering": "auto",
-      "opacity": 0.65
+      "opacity": 0.48
     },
     "chatColumn": {
       "src": "assets/01-black-sand-col.svg",

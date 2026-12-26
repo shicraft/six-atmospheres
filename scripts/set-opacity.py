@@ -112,7 +112,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--home", help="Set/nudge home wallpaper opacity (e.g. 1.0, 80%, -0.1).")
     parser.add_argument("--chat", help="Set/nudge chat wallpaper opacity (e.g. 0.65, 70%, +0.15).")
     parser.add_argument("--column", help="Set/nudge chatColumn SVG overlay opacity (e.g. 0.9, -0.2).")
-    args = parser.parse_args(argv)
+    raw_argv = list(sys.argv[1:] if argv is None else argv)
+    # Allow negative relative values like '--chat -10%' or '--home -0.1' without requiring '='
+    norm_argv: list[str] = []
+    i = 0
+    while i < len(raw_argv):
+        tok = raw_argv[i]
+        if tok in ("--home", "--chat", "--column") and i + 1 < len(raw_argv) and raw_argv[i + 1].startswith("-"):
+            norm_argv.append(f"{tok}={raw_argv[i + 1]}")
+            i += 2
+        else:
+            norm_argv.append(tok)
+            i += 1
+    args = parser.parse_args(norm_argv)
 
     all_files = sorted(THEMES_DIR.glob("*.json"))
     if not all_files:
