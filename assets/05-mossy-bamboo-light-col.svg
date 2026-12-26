@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <style>
+      @keyframes sunSwayA {
+        0%, 100% { transform: translate(-28px, 0px) scale(1); opacity: 0.34; }
+        50% { transform: translate(28px, 10px) scale(1.04); opacity: 0.68; }
+      }
+      @keyframes sunSwayB {
+        0%, 100% { transform: translate(24px, 0px); opacity: 0.28; }
+        50% { transform: translate(-24px, -12px); opacity: 0.56; }
+      }
+      @keyframes leafGlide {
+        0% { transform: translate(-20px, -30px) rotate(-14deg); opacity: 0; }
+        18% { opacity: 0.32; }
+        80% { opacity: 0.28; }
+        100% { transform: translate(85px, 210px) rotate(18deg); opacity: 0; }
+      }
+      .sa { animation: sunSwayA 34s ease-in-out infinite; transform-origin: 460px 260px; }
+      .sb { animation: sunSwayB 42s ease-in-out infinite; transform-origin: 520px 620px; }
+      .lf1 { animation: leafGlide 32s linear -6s infinite; }
+      .lf2 { animation: leafGlide 39s linear -21s infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        .sa, .sb, .lf1, .lf2 { animation: none; }
+      }
+    </style>
+    <radialGradient id="morningGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFDF4" stop-opacity="0.38"/>
+      <stop offset="58%" stop-color="#EEF1EA" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#EEF1EA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="jadeShade" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#5B7852" stop-opacity="0.065"/>
+      <stop offset="65%" stop-color="#5B7852" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#5B7852" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse class="sa" cx="460" cy="260" rx="520" ry="150" fill="url(#morningGlow)"/>
+  <ellipse class="sb" cx="520" cy="620" rx="460" ry="135" fill="url(#jadeShade)"/>
+  <path class="lf1" d="M 80 120 Q 94 114 108 122 Q 94 128 80 120 Z" fill="#5A7751"/>
+  <path class="lf2" d="M 815 360 Q 828 355 840 362 Q 828 367 815 360 Z" fill="#63805A"/>
+</svg>

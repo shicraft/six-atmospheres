@@ -1,62 +1,62 @@
 {
   "id": "04-ink-wash-mountains",
   "label": "水墨山峦 · Ink Mountains",
-  "mode": "dark",
+  "mode": "light",
   "seeds": {
-    "background": "#0E0E0C",
-    "foreground": "#EAE7DF",
-    "primary": "#B8AE98",
-    "primaryForeground": "#0D0D0B",
-    "codeForeground": "#CFC5AE",
-    "sidebar": "#0A0A08",
-    "card": "#171714",
-    "homeGlow": "#B8AE9829",
-    "border": "#EAE7DF16",
-    "cardBorder": "#EAE7DF24",
-    "link": "#C7BDA7",
-    "success": "#84B88F",
-    "warning": "#D9B675",
-    "error": "#D67E78",
-    "sidebarStrong": "#080807",
-    "cardStrong": "#20201B",
-    "borderStrong": "#EAE7DF2E",
-    "cardBorderStrong": "#EAE7DF3D"
+    "background": "#F4F0E4",
+    "foreground": "#232624",
+    "primary": "#3A544A",
+    "primaryForeground": "#F8F5EC",
+    "codeForeground": "#2C4B40",
+    "sidebar": "#ECE6D7",
+    "card": "#FAF7EE",
+    "homeGlow": "#3A544A14",
+    "border": "#23262418",
+    "cardBorder": "#23262422",
+    "link": "#2B5668",
+    "success": "#2E6949",
+    "warning": "#8D5A1C",
+    "error": "#9E3B33",
+    "sidebarStrong": "#E4DEC9",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#23262430",
+    "cardBorderStrong": "#23262440"
   },
   "syntax": {
-    "comment": "#8D897E",
-    "punctuation": "#A6A297",
-    "operator": "#A6A297",
-    "keyword": "#C7BDA7",
-    "function": "#EAE4D5",
-    "className": "#A5BDB0",
-    "string": "#B4C4A5",
-    "number": "#D4AE84",
-    "constant": "#CFC5AE",
-    "builtin": "#9DB6AF",
-    "property": "#D4D0C5",
-    "variable": "#EAE7DF",
-    "tag": "#C7BDA7",
-    "attrName": "#B9B29E",
-    "attrValue": "#B4C4A5",
-    "regex": "#D9B675",
-    "inserted": "#84B88F",
-    "deleted": "#D67E78"
+    "comment": "#69665C",
+    "punctuation": "#545752",
+    "operator": "#545752",
+    "keyword": "#2B5668",
+    "function": "#2A473E",
+    "className": "#47593F",
+    "string": "#356347",
+    "number": "#944337",
+    "constant": "#8B5220",
+    "builtin": "#3D5A68",
+    "property": "#373B38",
+    "variable": "#232624",
+    "tag": "#2B5668",
+    "attrName": "#4B6155",
+    "attrValue": "#356347",
+    "regex": "#8D5A1C",
+    "inserted": "#2E6949",
+    "deleted": "#9E3B33"
   },
   "wallpapers": {
     "home": {
-      "src": "assets/04-ink-wash-mountains-home-v3.webp",
+      "src": "assets/04-ink-wash-mountains-light-v1.webp",
       "rendering": "auto",
       "opacity": 1.0
     },
     "chat": {
-      "src": "assets/04-ink-wash-mountains-home-v3.webp",
+      "src": "assets/04-ink-wash-mountains-light-v1.webp",
       "rendering": "auto",
-      "opacity": 0.56
+      "opacity": 0.58
     },
     "chatColumn": {
       "src": "assets/04-ink-wash-col.svg",
       "rendering": "auto",
-      "opacity": 0.88
+      "opacity": 0.55
     }
   }
 }

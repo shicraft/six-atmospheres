@@ -1,47 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1000" preserveAspectRatio="xMidYMid slice">
   <defs>
     <style>
-      @keyframes cloudRight {
-        0%, 100% { transform: translate(-65px, 0px); opacity: 0.45; }
-        50% { transform: translate(65px, -12px); opacity: 0.85; }
+      @keyframes cloudGlideR {
+        0%, 100% { transform: translate(-55px, 0px); opacity: 0.35; }
+        50% { transform: translate(55px, -8px); opacity: 0.72; }
       }
-      @keyframes cloudLeft {
-        0%, 100% { transform: translate(60px, 0px); opacity: 0.42; }
-        50% { transform: translate(-60px, 14px); opacity: 0.78; }
+      @keyframes cloudGlideL {
+        0%, 100% { transform: translate(50px, 0px); opacity: 0.30; }
+        50% { transform: translate(-50px, 10px); opacity: 0.62; }
       }
-      @keyframes vaporFloat {
-        0%, 100% { transform: translate(0px, 0px); opacity: 0.22; }
-        50% { transform: translate(26px, -22px); opacity: 0.65; }
-      }
-      .cr { animation: cloudRight 28s ease-in-out infinite; }
-      .cl { animation: cloudLeft 34s ease-in-out infinite; }
-      .v1 { animation: vaporFloat 18s ease-in-out -2s infinite; }
-      .v2 { animation: vaporFloat 22s ease-in-out -8s infinite; }
-      .v3 { animation: vaporFloat 20s ease-in-out -13s infinite; }
-      .v4 { animation: vaporFloat 25s ease-in-out -5s infinite; }
-      .v5 { animation: vaporFloat 19s ease-in-out -15s infinite; }
-      .v6 { animation: vaporFloat 23s ease-in-out -10s infinite; }
+      .cr { animation: cloudGlideR 36s ease-in-out infinite; }
+      .cl { animation: cloudGlideL 44s ease-in-out infinite; }
       @media (prefers-reduced-motion: reduce) {
-        .cr, .cl, .v1, .v2, .v3, .v4, .v5, .v6 { animation: none; }
+        .cr, .cl { animation: none; }
       }
     </style>
-    <radialGradient id="inkCloud" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#C7BDA7" stop-opacity="0.14"/>
-      <stop offset="60%" stop-color="#9C927E" stop-opacity="0.05"/>
-      <stop offset="100%" stop-color="#C7BDA7" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="vapor" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#EAE4D5" stop-opacity="0.72"/>
-      <stop offset="100%" stop-color="#B8AE98" stop-opacity="0"/>
+    <radialGradient id="xuanMist" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FCFBF6" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#F4F0E4" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#F4F0E4" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <ellipse class="cr" cx="460" cy="200" rx="520" ry="130" fill="url(#inkCloud)"/>
-  <ellipse class="cl" cx="500" cy="520" rx="500" ry="120" fill="url(#inkCloud)"/>
-  <ellipse class="cr" cx="440" cy="830" rx="480" ry="110" fill="url(#inkCloud)"/>
-  <circle class="v1" cx="140" cy="260" r="2.2" fill="url(#vapor)"/>
-  <circle class="v2" cx="310" cy="170" r="1.8" fill="url(#vapor)"/>
-  <circle class="v3" cx="690" cy="310" r="2.4" fill="url(#vapor)"/>
-  <circle class="v4" cx="820" cy="540" r="1.9" fill="url(#vapor)"/>
-  <circle class="v5" cx="220" cy="690" r="2.1" fill="url(#vapor)"/>
-  <circle class="v6" cx="640" cy="790" r="1.7" fill="url(#vapor)"/>
+  <ellipse class="cr" cx="460" cy="340" rx="540" ry="120" fill="url(#xuanMist)"/>
+  <ellipse class="cl" cx="500" cy="610" rx="500" ry="105" fill="url(#xuanMist)"/>
 </svg>

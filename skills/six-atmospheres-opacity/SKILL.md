@@ -11,24 +11,29 @@ description: >-
 # Six Atmospheres Opacity Tuner
 
 This skill adjusts `wallpapers.home.opacity`, `wallpapers.chat.opacity`, and
-`wallpapers.chatColumn.opacity` across the 6 theme JSONs in the installed
-`six-atmospheres` plugin using its bundled zero-dependency Python helper
-`scripts/set-opacity.py` (relative to this plugin's root directory).
+`wallpapers.chatColumn.opacity` across all 8 theme JSONs (5 Dark + 3 Light) in
+the installed `six-atmospheres` plugin. Users can also open the interactive
+left-sidebar **静谧六境** Studio panel (`six_atmospheres_open_studio`) to drag
+sliders with live Home/Chat previews.
 
 ## Workflow
 
-1. **Locate the script** at `<plugin-dir>/scripts/set-opacity.py` (typically
-   `~/.gemini/config/plugins/six-atmospheres/scripts/set-opacity.py` on
-   macOS/Linux or `%USERPROFILE%\.gemini\config\plugins\six-atmospheres\scripts\set-opacity.py`
-   on Windows).
-2. **Run the script** with the matching arguments:
+1. **Interactive UI (optional)**: If the user wants visual sliders or previews,
+   call `six_atmospheres_open_studio` on `six-atmospheres_studio` (or remind them
+   they can click **静谧六境** directly in Antigravity's left sidebar).
+2. **CLI / Direct script**: Locate `<plugin-dir>/scripts/set-opacity.py`
+   (typically `~/.gemini/config/plugins/six-atmospheres/scripts/set-opacity.py`
+   on macOS/Linux or `%USERPROFILE%\.gemini\config\plugins\six-atmospheres\scripts\set-opacity.py`
+   on Windows) and run:
    - Show current values:
      `python3 <script> --show`
-   - Apply a preset across all 6 themes (`subtle` 低调阅读, `balanced` 默认均衡, `vivid` 通透清晰, `full` 原图全亮):
+   - Apply a preset across all 8 themes (`subtle` 低调阅读, `balanced` 默认均衡, `vivid` 通透清晰, `full` 原图全亮):
      `python3 <script> --preset vivid`
+   - Target only Dark or Light themes:
+     `python3 <script> --theme 浅色 --chat 0.65`
    - Set exact opacity (accepts `0.65` or `65%`):
      `python3 <script> --chat 0.72`
-   - Relative nudge (`+` brighter / `-` dimmer) for specific themes (accepts `01`-`06`, Chinese names like `水墨,青苔`, or English keywords like `concrete`):
+   - Relative nudge (`+` brighter / `-` dimmer) for specific themes (accepts `01`-`06`, `05l`/`06l`, Chinese names like `水墨,青苔,竹林浅`, or English keywords like `concrete-light`):
      `python3 <script> --theme 水墨,青苔 --chat +0.15`
    - Adjust Home or reading-column SVG overlay too:
      `python3 <script> --home 0.9 --chat 0.65 --column 0.8`
@@ -38,5 +43,5 @@ This skill adjusts `wallpapers.home.opacity`, `wallpapers.chat.opacity`, and
      [静谧六境 (Six Atmospheres)](customization://six-atmospheres) or switch
      briefly in **Settings > Appearance > Preset** and switch back.
    - Note that turning on Antigravity's **Strong contrast** setting adds a 55%
-     dark veil over the Chat wallpaper stack; users with Strong contrast enabled
+     veil over the Chat wallpaper stack; users with Strong contrast enabled
      typically prefer `--preset vivid` or `--chat 0.8`–`1.0`.

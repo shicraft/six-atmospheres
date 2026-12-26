@@ -1,0 +1,62 @@
+{
+  "id": "06-exposed-concrete-light",
+  "label": "清水混凝土 · Concrete Light",
+  "mode": "light",
+  "seeds": {
+    "background": "#EDEAE3",
+    "foreground": "#20201E",
+    "primary": "#4A4741",
+    "primaryForeground": "#FAF8F4",
+    "codeForeground": "#3B4D54",
+    "sidebar": "#E5E1D9",
+    "card": "#F7F5F0",
+    "homeGlow": "#4A474114",
+    "border": "#20201E18",
+    "cardBorder": "#20201E24",
+    "link": "#335666",
+    "success": "#2A6949",
+    "warning": "#8E5B1C",
+    "error": "#A33A34",
+    "sidebarStrong": "#DDD8CE",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#20201E30",
+    "cardBorderStrong": "#20201E40"
+  },
+  "syntax": {
+    "comment": "#68655E",
+    "punctuation": "#54514B",
+    "operator": "#54514B",
+    "keyword": "#335666",
+    "function": "#2C3E47",
+    "className": "#4C473C",
+    "string": "#356147",
+    "number": "#934638",
+    "constant": "#875420",
+    "builtin": "#3B5360",
+    "property": "#383733",
+    "variable": "#20201E",
+    "tag": "#335666",
+    "attrName": "#4E5A5E",
+    "attrValue": "#356147",
+    "regex": "#8E5B1C",
+    "inserted": "#2A6949",
+    "deleted": "#A33A34"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/06-exposed-concrete-light-v4.webp",
+      "rendering": "auto",
+      "opacity": 1.0
+    },
+    "chat": {
+      "src": "assets/06-exposed-concrete-light-v4.webp",
+      "rendering": "auto",
+      "opacity": 0.54
+    },
+    "chatColumn": {
+      "src": "assets/06-exposed-concrete-light-col.svg",
+      "rendering": "auto",
+      "opacity": 0.55
+    }
+  }
+}

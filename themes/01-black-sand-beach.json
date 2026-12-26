@@ -44,12 +44,12 @@
   },
   "wallpapers": {
     "home": {
-      "src": "assets/01-black-sand-beach-home-v3.webp",
+      "src": "assets/01-black-sand-beach-v4.webp",
       "rendering": "auto",
       "opacity": 1.0
     },
     "chat": {
-      "src": "assets/01-black-sand-beach-home-v3.webp",
+      "src": "assets/01-black-sand-beach-v4.webp",
       "rendering": "auto",
       "opacity": 0.48
     },

@@ -44,12 +44,12 @@
   },
   "wallpapers": {
     "home": {
-      "src": "assets/02-rainy-night-neon-home-v3.webp",
+      "src": "assets/02-rainy-night-neon-v4.webp",
       "rendering": "auto",
       "opacity": 1.0
     },
     "chat": {
-      "src": "assets/02-rainy-night-neon-home-v3.webp",
+      "src": "assets/02-rainy-night-neon-v4.webp",
       "rendering": "auto",
       "opacity": 0.62
     },

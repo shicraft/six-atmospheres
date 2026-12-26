@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <style>
+      @keyframes galleryBeam {
+        0%, 100% { transform: translate(-18px, 0px); opacity: 0.42; }
+        50% { transform: translate(18px, 6px); opacity: 0.78; }
+      }
+      @keyframes shadowDrift {
+        0%, 100% { transform: translate(16px, -6px) skewX(-2deg); opacity: 0.25; }
+        50% { transform: translate(-16px, 8px) skewX(2deg); opacity: 0.52; }
+      }
+      .gb { animation: galleryBeam 38s ease-in-out infinite; }
+      .sd { animation: shadowDrift 44s ease-in-out infinite; transform-origin: 480px 300px; }
+      @media (prefers-reduced-motion: reduce) {
+        .gb, .sd { animation: none; }
+      }
+    </style>
+    <linearGradient id="sunGallery" x1="0%" y1="0%" x2="82%" y2="82%">
+      <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.40"/>
+      <stop offset="52%" stop-color="#F6F2E9" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#EDEAE3" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="foliageShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#767168" stop-opacity="0.06"/>
+      <stop offset="65%" stop-color="#767168" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#767168" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <polygon class="gb" points="0,0 440,0 960,570 960,780 280,780 0,290" fill="url(#sunGallery)"/>
+  <ellipse class="sd" cx="290" cy="310" rx="280" ry="120" fill="url(#foliageShadow)"/>
+</svg>

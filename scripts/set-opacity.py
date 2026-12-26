@@ -19,17 +19,26 @@ BALANCED_CHAT = {
     "01-black-sand-beach": 0.48,
     "02-rainy-night-neon": 0.62,
     "03-dark-desert-dune": 0.62,
-    "04-ink-wash-mountains": 0.56,
+    "04-ink-wash-mountains": 0.58,
     "05-mossy-bamboo-forest": 0.60,
+    "05-mossy-bamboo-light": 0.56,
     "06-exposed-concrete": 0.44,
+    "06-exposed-concrete-light": 0.54,
+}
+
+# Light themes use a gentler reading-column overlay default than dark themes
+BALANCED_COLUMN = {
+    "04-ink-wash-mountains": 0.55,
+    "05-mossy-bamboo-light": 0.55,
+    "06-exposed-concrete-light": 0.55,
 }
 
 # Named presets scaling cleanly from subtle reading mode to full brightness
 PRESETS = {
-    "subtle":   {"home": 0.85, "chat_scale": 0.55, "chatColumn": 0.65},
-    "balanced": {"home": 1.00, "chat_scale": 1.00, "chatColumn": 0.88},
-    "vivid":    {"home": 1.00, "chat_scale": 1.35, "chatColumn": 0.95},
-    "full":     {"home": 1.00, "chat_scale": 2.00, "chatColumn": 1.00},
+    "subtle":   {"home": 0.85, "chat_scale": 0.55, "col_scale": 0.72},
+    "balanced": {"home": 1.00, "chat_scale": 1.00, "col_scale": 1.00},
+    "vivid":    {"home": 1.00, "chat_scale": 1.35, "col_scale": 1.08},
+    "full":     {"home": 1.00, "chat_scale": 2.00, "col_scale": 1.15},
 }
 
 # Friendly aliases (Chinese, English, index) for targeting specific themes
@@ -39,7 +48,9 @@ ALIASES = {
     "3": "03-dark-desert-dune", "03": "03-dark-desert-dune", "沙丘": "03-dark-desert-dune", "暗夜沙丘": "03-dark-desert-dune", "dune": "03-dark-desert-dune", "desert": "03-dark-desert-dune",
     "4": "04-ink-wash-mountains", "04": "04-ink-wash-mountains", "水墨": "04-ink-wash-mountains", "水墨山峦": "04-ink-wash-mountains", "ink": "04-ink-wash-mountains", "mountain": "04-ink-wash-mountains",
     "5": "05-mossy-bamboo-forest", "05": "05-mossy-bamboo-forest", "竹林": "05-mossy-bamboo-forest", "青苔": "05-mossy-bamboo-forest", "青苔竹林": "05-mossy-bamboo-forest", "moss": "05-mossy-bamboo-forest", "bamboo": "05-mossy-bamboo-forest",
+    "5l": "05-mossy-bamboo-light", "05l": "05-mossy-bamboo-light", "竹林浅": "05-mossy-bamboo-light", "青苔浅": "05-mossy-bamboo-light", "bamboo-light": "05-mossy-bamboo-light",
     "6": "06-exposed-concrete", "06": "06-exposed-concrete", "混凝土": "06-exposed-concrete", "清水混凝土": "06-exposed-concrete", "concrete": "06-exposed-concrete",
+    "6l": "06-exposed-concrete-light", "06l": "06-exposed-concrete-light", "混凝土浅": "06-exposed-concrete-light", "concrete-light": "06-exposed-concrete-light",
 }
 
 
@@ -76,6 +87,14 @@ def resolve_targets(theme_arg: str, all_files: list[Path]) -> list[Path]:
         tok = raw_tok.strip().lower()
         if not tok:
             continue
+        if tok in ("dark", "深色", "light", "浅色"):
+            want_mode = "light" if tok in ("light", "浅色") else "dark"
+            for tid, p in by_id.items():
+                data = json.loads(p.read_text(encoding="utf-8"))
+                if str(data.get("mode", "dark")).lower() == want_mode and tid not in seen:
+                    seen.add(tid)
+                    matched.append(p)
+            continue
         target_id = ALIASES.get(tok)
         if not target_id:
             # Substring match against id or label
@@ -93,15 +112,16 @@ def resolve_targets(theme_arg: str, all_files: list[Path]) -> list[Path]:
 
 
 def print_table(files: list[Path]) -> None:
-    print(f"{'ID':25s} | {'Label':24s} | {'Home':6s} | {'Chat':6s} | {'Column':6s}")
-    print("-" * 79)
+    print(f"{'ID':27s} | {'Mode':5s} | {'Label':24s} | {'Home':6s} | {'Chat':6s} | {'Column':6s}")
+    print("-" * 89)
     for p in files:
         d = json.loads(p.read_text(encoding="utf-8"))
         wp = d.get("wallpapers", {})
         h = wp.get("home", {}).get("opacity", 1.0)
         c = wp.get("chat", {}).get("opacity", 0.0)
         col = wp.get("chatColumn", {}).get("opacity", 0.0)
-        print(f"{d['id']:25s} | {d['label']:24s} | {h:6.2f} | {c:6.2f} | {col:6.2f}")
+        mode = str(d.get("mode", "dark"))
+        print(f"{d['id']:27s} | {mode:5s} | {d['label']:24s} | {h:6.2f} | {c:6.2f} | {col:6.2f}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -154,7 +174,8 @@ def main(argv: list[str] | None = None) -> int:
                 base_chat = BALANCED_CHAT.get(tid, 0.55)
                 wp["chat"]["opacity"] = clamp_opacity(base_chat * cfg["chat_scale"])
             if "chatColumn" in wp:
-                wp["chatColumn"]["opacity"] = clamp_opacity(cfg["chatColumn"])
+                base_col = BALANCED_COLUMN.get(tid, 0.88)
+                wp["chatColumn"]["opacity"] = clamp_opacity(base_col * cfg["col_scale"])
 
         if args.home is not None and "home" in wp:
             wp["home"]["opacity"] = parse_opacity_spec(args.home, float(wp["home"].get("opacity", 1.0)))

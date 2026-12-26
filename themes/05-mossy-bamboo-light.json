@@ -1,0 +1,62 @@
+{
+  "id": "05-mossy-bamboo-light",
+  "label": "青苔竹林 · Mossy Bamboo",
+  "mode": "light",
+  "seeds": {
+    "background": "#EEF1EA",
+    "foreground": "#1E271F",
+    "primary": "#2F5D3A",
+    "primaryForeground": "#F6F9F3",
+    "codeForeground": "#245436",
+    "sidebar": "#E4E9DF",
+    "card": "#F6F8F3",
+    "homeGlow": "#2F5D3A14",
+    "border": "#1E271F18",
+    "cardBorder": "#1E271F24",
+    "link": "#225A48",
+    "success": "#266B43",
+    "warning": "#8B5B18",
+    "error": "#A13832",
+    "sidebarStrong": "#DCE3D6",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#1E271F30",
+    "cardBorderStrong": "#1E271F40"
+  },
+  "syntax": {
+    "comment": "#5E6B5D",
+    "punctuation": "#4C594B",
+    "operator": "#4C594B",
+    "keyword": "#225A48",
+    "function": "#234B31",
+    "className": "#385A34",
+    "string": "#2C623D",
+    "number": "#914434",
+    "constant": "#85511E",
+    "builtin": "#2B5B5E",
+    "property": "#303E32",
+    "variable": "#1E271F",
+    "tag": "#225A48",
+    "attrName": "#3E5D47",
+    "attrValue": "#2C623D",
+    "regex": "#8B5B18",
+    "inserted": "#266B43",
+    "deleted": "#A13832"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/05-mossy-bamboo-light-v4.webp",
+      "rendering": "auto",
+      "opacity": 1.0
+    },
+    "chat": {
+      "src": "assets/05-mossy-bamboo-light-v4.webp",
+      "rendering": "auto",
+      "opacity": 0.56
+    },
+    "chatColumn": {
+      "src": "assets/05-mossy-bamboo-light-col.svg",
+      "rendering": "auto",
+      "opacity": 0.55
+    }
+  }
+}

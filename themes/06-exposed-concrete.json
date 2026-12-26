@@ -44,12 +44,12 @@
   },
   "wallpapers": {
     "home": {
-      "src": "assets/06-exposed-concrete-home-v3.webp",
+      "src": "assets/06-exposed-concrete-dark-v4.webp",
       "rendering": "auto",
       "opacity": 1.0
     },
     "chat": {
-      "src": "assets/06-exposed-concrete-home-v3.webp",
+      "src": "assets/06-exposed-concrete-dark-v4.webp",
       "rendering": "auto",
       "opacity": 0.44
     },
