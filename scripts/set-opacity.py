@@ -8,11 +8,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
 PLUGIN_DIR = Path(__file__).resolve().parent.parent
 THEMES_DIR = PLUGIN_DIR / "themes"
+SLOT_IDS = {"00-studio-active", "00-studio-active-light"}
 
 # Per-theme calibrated balanced defaults (compensated for each photograph's upper-half brightness)
 BALANCED_CHAT = {
@@ -146,7 +148,7 @@ def main(argv: list[str] | None = None) -> int:
             i += 1
     args = parser.parse_args(norm_argv)
 
-    all_files = sorted(THEMES_DIR.glob("*.json"))
+    all_files = [p for p in sorted(THEMES_DIR.glob("*.json")) if p.stem not in SLOT_IDS]
     if not all_files:
         print(f"No theme files found in {THEMES_DIR}", file=sys.stderr)
         return 1
@@ -161,6 +163,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Error: {err}", file=sys.stderr)
         return 2
 
+    updated_by_home_src: dict[str, dict] = {}
     for p in targets:
         data = json.loads(p.read_text(encoding="utf-8"))
         tid = data["id"]
@@ -184,7 +187,25 @@ def main(argv: list[str] | None = None) -> int:
         if args.column is not None and "chatColumn" in wp:
             wp["chatColumn"]["opacity"] = parse_opacity_spec(args.column, float(wp["chatColumn"].get("opacity", 0.88)))
 
-        p.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        tmp = p.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        os.replace(tmp, p)
+        home_src = str(wp.get("home", {}).get("src") or "")
+        if home_src:
+            updated_by_home_src[home_src] = data
+
+    # Keep paired Studio active slots synced when their backing theme's opacity changes
+    for slot_id in SLOT_IDS:
+        sp = THEMES_DIR / f"{slot_id}.json"
+        if not sp.is_file():
+            continue
+        sd = json.loads(sp.read_text(encoding="utf-8"))
+        hs = str(sd.get("wallpapers", {}).get("home", {}).get("src") or "")
+        if hs in updated_by_home_src:
+            sd["wallpapers"] = updated_by_home_src[hs]["wallpapers"]
+            tmp = sp.with_suffix(".json.tmp")
+            tmp.write_text(json.dumps(sd, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            os.replace(tmp, sp)
 
     print_table(all_files)
     return 0

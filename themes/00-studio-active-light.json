@@ -1,0 +1,62 @@
+{
+  "id": "00-studio-active-light",
+  "label": "✦ 静谧六境 · 随工作台切换",
+  "mode": "light",
+  "seeds": {
+    "background": "#F4F0E4",
+    "foreground": "#232624",
+    "primary": "#3A544A",
+    "primaryForeground": "#F8F5EC",
+    "codeForeground": "#2C4B40",
+    "sidebar": "#ECE6D7",
+    "card": "#FAF7EE",
+    "homeGlow": "#3A544A14",
+    "border": "#23262418",
+    "cardBorder": "#23262422",
+    "link": "#2B5668",
+    "success": "#2E6949",
+    "warning": "#8D5A1C",
+    "error": "#9E3B33",
+    "sidebarStrong": "#E4DEC9",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#23262430",
+    "cardBorderStrong": "#23262440"
+  },
+  "syntax": {
+    "comment": "#69665C",
+    "punctuation": "#545752",
+    "operator": "#545752",
+    "keyword": "#2B5668",
+    "function": "#2A473E",
+    "className": "#47593F",
+    "string": "#356347",
+    "number": "#944337",
+    "constant": "#8B5220",
+    "builtin": "#3D5A68",
+    "property": "#373B38",
+    "variable": "#232624",
+    "tag": "#2B5668",
+    "attrName": "#4B6155",
+    "attrValue": "#356347",
+    "regex": "#8D5A1C",
+    "inserted": "#2E6949",
+    "deleted": "#9E3B33"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/04-ink-wash-mountains-light-v1.webp",
+      "rendering": "auto",
+      "opacity": 1.0
+    },
+    "chat": {
+      "src": "assets/04-ink-wash-mountains-light-v1.webp",
+      "rendering": "auto",
+      "opacity": 0.78
+    },
+    "chatColumn": {
+      "src": "assets/04-ink-wash-col.svg",
+      "rendering": "auto",
+      "opacity": 0.59
+    }
+  }
+}

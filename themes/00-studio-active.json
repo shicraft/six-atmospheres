@@ -1,0 +1,62 @@
+{
+  "id": "00-studio-active",
+  "label": "✦ 静谧六境 · 随工作台切换",
+  "mode": "dark",
+  "seeds": {
+    "background": "#0B0F15",
+    "foreground": "#E7ECF2",
+    "primary": "#DDA252",
+    "primaryForeground": "#0B0E13",
+    "codeForeground": "#7DC0D9",
+    "sidebar": "#080B10",
+    "card": "#131A23",
+    "homeGlow": "#DDA25229",
+    "border": "#E7ECF216",
+    "cardBorder": "#E7ECF224",
+    "link": "#79BED8",
+    "success": "#63C79A",
+    "warning": "#E6B566",
+    "error": "#E37874",
+    "sidebarStrong": "#06090D",
+    "cardStrong": "#1A232E",
+    "borderStrong": "#E7ECF22E",
+    "cardBorderStrong": "#E7ECF23D"
+  },
+  "syntax": {
+    "comment": "#7A8A9A",
+    "punctuation": "#94A4B3",
+    "operator": "#94A4B3",
+    "keyword": "#DDA252",
+    "function": "#86C5DE",
+    "className": "#E5BC7C",
+    "string": "#8CC9B2",
+    "number": "#D88C84",
+    "constant": "#E6B566",
+    "builtin": "#79BED8",
+    "property": "#C8D7E4",
+    "variable": "#E7ECF2",
+    "tag": "#DDA252",
+    "attrName": "#8FC0D4",
+    "attrValue": "#8CC9B2",
+    "regex": "#E09388",
+    "inserted": "#63C79A",
+    "deleted": "#E37874"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/02-rainy-night-neon-v4.webp",
+      "rendering": "auto",
+      "opacity": 1.0
+    },
+    "chat": {
+      "src": "assets/02-rainy-night-neon-v4.webp",
+      "rendering": "auto",
+      "opacity": 0.84
+    },
+    "chatColumn": {
+      "src": "assets/02-rainy-night-col.svg",
+      "rendering": "auto",
+      "opacity": 0.95
+    }
+  }
+}

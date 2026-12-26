@@ -2,13 +2,15 @@
 """Zero-dependency Python 3 stdio MCP App server for Six Atmospheres (静谧六境).
 
 Exposes a global left-sidebar & aux-pane interactive Studio UI for previewing all
-themes and tuning Home / Chat / Column wallpaper opacities in real time.
+themes, switching the live Studio-linked theme slot, and tuning Home / Chat / Column
+wallpaper opacities in real time.
 """
 
 from __future__ import annotations
 
 import base64
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -20,7 +22,14 @@ UI_HTML_PATH = PLUGIN_ROOT / "ui" / "app.html"
 
 APP_URI = "ui://six-atmospheres/studio.html"
 SERVER_NAME = "six-atmospheres-studio"
-SERVER_VERSION = "3.0.0"
+SERVER_VERSION = "3.1.0"
+
+ACTIVE_SLOT_LABEL = "✦ 静谧六境 · 随工作台切换"
+ACTIVE_SLOT_IDS: dict[str, str] = {
+    "dark": "00-studio-active",
+    "light": "00-studio-active-light",
+}
+SLOT_ID_SET = set(ACTIVE_SLOT_IDS.values())
 
 BALANCED_CHAT: dict[str, float] = {
     "01-black-sand-beach": 0.48,
@@ -51,9 +60,58 @@ def clamp_opacity(val: float) -> float:
     return round(max(0.05, min(1.0, float(val))), 2)
 
 
+def atomic_write_json(path: Path, data: dict[str, Any]) -> None:
+    """Write JSON atomically so Antigravity's file watcher never observes a partial file."""
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def real_theme_files() -> list[Path]:
+    return [p for p in sorted(THEMES_DIR.glob("*.json")) if p.stem not in SLOT_ID_SET]
+
+
+def detect_active_slots(home_src_to_id: dict[str, str]) -> dict[str, str]:
+    result: dict[str, str] = {"dark": "", "light": "", "label": ACTIVE_SLOT_LABEL}
+    for mode, slot_id in ACTIVE_SLOT_IDS.items():
+        slot_path = THEMES_DIR / f"{slot_id}.json"
+        if not slot_path.is_file():
+            continue
+        try:
+            d = json.loads(slot_path.read_text(encoding="utf-8"))
+            home_src = str(d.get("wallpapers", {}).get("home", {}).get("src") or "")
+            if home_src in home_src_to_id:
+                result[mode] = home_src_to_id[home_src]
+        except Exception:
+            continue
+    return result
+
+
+def sync_slots_from_themes(updated_by_home_src: dict[str, dict[str, Any]]) -> None:
+    """Keep paired active-slot JSONs in sync whenever their backing theme's opacities change."""
+    if not updated_by_home_src:
+        return
+    for mode, slot_id in ACTIVE_SLOT_IDS.items():
+        slot_path = THEMES_DIR / f"{slot_id}.json"
+        if not slot_path.is_file():
+            continue
+        try:
+            slot_data = json.loads(slot_path.read_text(encoding="utf-8"))
+            home_src = str(slot_data.get("wallpapers", {}).get("home", {}).get("src") or "")
+            src_data = updated_by_home_src.get(home_src)
+            if src_data:
+                slot_data["seeds"] = src_data["seeds"]
+                slot_data["syntax"] = src_data["syntax"]
+                slot_data["wallpapers"] = src_data["wallpapers"]
+                atomic_write_json(slot_path, slot_data)
+        except Exception:
+            continue
+
+
 def load_themes_payload() -> dict[str, Any]:
     themes: list[dict[str, Any]] = []
-    for p in sorted(THEMES_DIR.glob("*.json")):
+    home_src_to_id: dict[str, str] = {}
+    for p in real_theme_files():
         try:
             d = json.loads(p.read_text(encoding="utf-8"))
         except Exception:
@@ -61,6 +119,9 @@ def load_themes_payload() -> dict[str, Any]:
         tid = str(d.get("id") or p.stem)
         seeds = d.get("seeds", {})
         wp = d.get("wallpapers", {})
+        home_src = str(wp.get("home", {}).get("src") or "")
+        if home_src:
+            home_src_to_id[home_src] = tid
         thumb_path = THUMBS_DIR / f"{tid}.jpg"
         thumb_uri = ""
         if thumb_path.is_file():
@@ -90,8 +151,37 @@ def load_themes_payload() -> dict[str, Any]:
     return {
         "pluginName": "静谧六境 · Six Atmospheres",
         "version": SERVER_VERSION,
+        "activeSlot": detect_active_slots(home_src_to_id),
         "themes": themes,
     }
+
+
+def apply_theme_to_slot(theme_id: str) -> tuple[dict[str, Any], dict[str, str]]:
+    tid = str(theme_id or "").strip()
+    src_path = THEMES_DIR / f"{tid}.json"
+    if not tid or tid in SLOT_ID_SET or not src_path.is_file():
+        raise ValueError(f"Unknown themeId: {theme_id!r}")
+    src_data = json.loads(src_path.read_text(encoding="utf-8"))
+    mode = "light" if str(src_data.get("mode") or "dark").lower() == "light" else "dark"
+    slot_id = ACTIVE_SLOT_IDS[mode]
+    slot_path = THEMES_DIR / f"{slot_id}.json"
+    slot_data = {
+        "id": slot_id,
+        "label": ACTIVE_SLOT_LABEL,
+        "mode": mode,
+        "seeds": src_data["seeds"],
+        "syntax": src_data["syntax"],
+        "wallpapers": src_data["wallpapers"],
+    }
+    atomic_write_json(slot_path, slot_data)
+    info = {
+        "themeId": tid,
+        "label": str(src_data.get("label") or tid),
+        "mode": mode,
+        "slotId": slot_id,
+        "slotLabel": ACTIVE_SLOT_LABEL,
+    }
+    return load_themes_payload(), info
 
 
 def apply_opacity_update(args: dict[str, Any]) -> dict[str, Any]:
@@ -101,11 +191,12 @@ def apply_opacity_update(args: dict[str, Any]) -> dict[str, Any]:
     chat_v = args.get("chat")
     col_v = args.get("column")
 
-    files = sorted(THEMES_DIR.glob("*.json"))
+    files = real_theme_files()
     targets = files if theme_id in ("", "all") else [p for p in files if p.stem == theme_id]
     if not targets:
         raise ValueError(f"Unknown themeId: {theme_id!r}")
 
+    updated_by_home_src: dict[str, dict[str, Any]] = {}
     for p in targets:
         data = json.loads(p.read_text(encoding="utf-8"))
         tid = str(data.get("id") or p.stem)
@@ -126,8 +217,12 @@ def apply_opacity_update(args: dict[str, Any]) -> dict[str, Any]:
             wp["chat"]["opacity"] = clamp_opacity(float(chat_v))
         if col_v is not None and "chatColumn" in wp:
             wp["chatColumn"]["opacity"] = clamp_opacity(float(col_v))
-        p.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        atomic_write_json(p, data)
+        home_src = str(wp.get("home", {}).get("src") or "")
+        if home_src:
+            updated_by_home_src[home_src] = data
 
+    sync_slots_from_themes(updated_by_home_src)
     return load_themes_payload()
 
 
@@ -135,7 +230,7 @@ TOOLS = [
     {
         "name": "six_atmospheres_open_studio",
         "title": "静谧六境",
-        "description": "Open the Six Atmospheres (静谧六境) interactive theme gallery & real-time wallpaper opacity studio.",
+        "description": "Open the Six Atmospheres (静谧六境) interactive theme switcher & real-time wallpaper opacity studio.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -158,6 +253,23 @@ TOOLS = [
         },
     },
     {
+        "name": "six_atmospheres_apply_theme",
+        "title": "切换静谧六境工作台联动主题",
+        "description": "Switch the active Dark or Light theme inside Six Atmospheres' live Studio-synced preset (✦ 静谧六境 · 随工作台切换).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "themeId": {
+                    "type": "string",
+                    "description": "Theme id (e.g. '02-rainy-night-neon' or '04-ink-wash-mountains').",
+                }
+            },
+            "required": ["themeId"],
+            "additionalProperties": False,
+        },
+        "_meta": {"ui": {"visibility": ["app", "model"]}},
+    },
+    {
         "name": "six_atmospheres_set_opacity",
         "title": "调整静谧六境壁纸透明度",
         "description": "Update Home, Chat, or reading-column wallpaper opacity (or apply subtle/balanced/vivid/full preset) for one or all Six Atmospheres themes.",
@@ -177,7 +289,7 @@ TOOLS = [
     {
         "name": "six_atmospheres_get_state",
         "title": "Get Studio State",
-        "description": "Fetch current Six Atmospheres theme list and opacities for the UI.",
+        "description": "Fetch current Six Atmospheres theme list, active slots, and opacities for the UI.",
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
         "_meta": {"ui": {"visibility": ["app"]}},
     },
@@ -187,7 +299,7 @@ RESOURCES = [
     {
         "uri": APP_URI,
         "name": "静谧六境 Studio",
-        "description": "Interactive theme gallery and live wallpaper opacity studio for Six Atmospheres.",
+        "description": "Interactive theme switcher and live wallpaper opacity studio for Six Atmospheres.",
         "mimeType": "text/html;profile=mcp-app",
         "_meta": {"ui": {"prefersBorder": False}},
     }
@@ -205,7 +317,6 @@ def handle_request(req: dict[str, Any]) -> None:
     params = req.get("params") or {}
 
     if req_id is None:
-        # Notification (e.g. notifications/initialized) — no response
         return
 
     try:
@@ -259,6 +370,20 @@ def handle_request(req: dict[str, Any]) -> None:
                     "id": req_id,
                     "result": {
                         "content": [{"type": "text", "text": summary}],
+                        "structuredContent": payload,
+                    },
+                })
+            elif name == "six_atmospheres_apply_theme":
+                payload, info = apply_theme_to_slot(args.get("themeId", ""))
+                payload["applied"] = info
+                send_msg({
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "result": {
+                        "content": [{
+                            "type": "text",
+                            "text": f"Switched {info['mode']} Studio slot ({info['slotLabel']}) to {info['label']}.",
+                        }],
                         "structuredContent": payload,
                     },
                 })
