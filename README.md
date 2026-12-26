@@ -74,6 +74,13 @@ python3 ~/.gemini/config/plugins/six-atmospheres/scripts/set-opacity.py --theme 
 
 > **提示**：如果你在 Antigravity 外观设置中开启了 **Strong contrast**，客户端会自动在聊天壁纸上额外叠一层 55% 的遮罩；此时建议使用「通透」或「全亮」档。修改完成后，若当前已应用的主题未立即刷新，在主题列表重新点击一次 **Apply**（或切一下再切回）即可立刻生效。
 
+## 一键导入自定义背景图（新增 `/six-atmospheres-add-theme` 技能）
+
+以后找到喜欢的静态壁纸（山水、风景、建筑、暗调或浅调），直接把图片发给 Agent 或给出路径，运行 `/six-atmospheres-add-theme`（或说「用这张图加一个静谧六境主题」），即可按「水墨山峦」同款物理动态引擎一键完成：
+- 生成约 11 秒 `21.7fps` 无缝循环动态 WebP（`< 4 MiB`、零全局闪烁，支持流云/雾气、根部锚定树影摇曳、人字形飞鹤与弧形飘叶按画面按需开关）；
+- 自动提取并校验 WCAG AA/AAA 深/浅配色方案、60fps 阅读栏 SVG 与工作台封面缩略图；
+- 自动输出 Antigravity 首页遮罩模拟帧供快速复检，完成后直接出现在左侧边栏 **「静谧六境」** 工作台内。
+
 ## 同步更新
 
 ```bash

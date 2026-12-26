@@ -177,7 +177,8 @@ def main(argv: list[str] | None = None) -> int:
                 base_chat = BALANCED_CHAT.get(tid, 0.55)
                 wp["chat"]["opacity"] = clamp_opacity(base_chat * cfg["chat_scale"])
             if "chatColumn" in wp:
-                base_col = BALANCED_COLUMN.get(tid, 0.88)
+                default_col = 0.55 if str(data.get("mode", "dark")).lower() == "light" else 0.88
+                base_col = BALANCED_COLUMN.get(tid, default_col)
                 wp["chatColumn"]["opacity"] = clamp_opacity(base_col * cfg["col_scale"])
 
         if args.home is not None and "home" in wp:
